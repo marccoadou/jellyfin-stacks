@@ -1,0 +1,19 @@
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    hostname: radarr
+    networks:
+      - arr
+    environment:
+      - PUID=568
+      - PGID=568
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/ssd/config/radarr/config:/config
+      - /mnt/ssd/media:/data/media
+    ports:
+      - 7878:7878
+    restart: unless-stopped
+networks:
+  arr:
+    external: true

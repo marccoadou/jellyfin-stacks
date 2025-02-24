@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  flaresolverr:
+    image: pantlesscoding/flaresolverr:latest
+    hostname: flaresolverr
+    networks:
+      - arr
+    restart: unless-stopped
+    ports:
+      - 8191:8191
+networks:
+  arr:
+    external: true

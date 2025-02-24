@@ -1,0 +1,19 @@
+services:
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    hostname: sonarr
+    networks:
+      - arr
+    environment:
+      - PUID=568
+      - PGID=568
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/ssd/config/sonarr/config:/config
+      - /mnt/ssd/media:/data/media
+    ports:
+      - 8989:8989
+    restart: unless-stopped
+networks:
+  arr:
+    external: true

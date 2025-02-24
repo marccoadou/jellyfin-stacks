@@ -1,0 +1,22 @@
+services:
+  app:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+      - 81:81
+    volumes:
+      - /mnt/ssd/config/data/nginx-proxy:/data
+      - /mnt/ssd/config/letsencrypt:/etc/letsencrypt
+networks:
+  dockge_default:
+    external: true
+  arr:
+    external: true
+  jellyfin_default:
+    external: true
+  n8n_default:
+    external: true
+  qbittorrent_default:
+    external: true

@@ -1,0 +1,19 @@
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    hostname: prowlarr
+    networks:
+      - arr
+    environment:
+      - PUID=568
+      - PGID=568
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/ssd/config/prowlarr/config:/config
+      - /mnt/ssd/media:/data/media
+    ports:
+      - 9696:9696
+    restart: unless-stopped
+networks:
+  arr:
+    external: true
